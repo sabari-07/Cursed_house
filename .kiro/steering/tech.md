@@ -14,7 +14,7 @@
 ## Commands
 
 - Type-check: `npm run typecheck`.
-- Unit and property tests: `npm test` (174 tests, ~15 s; fast-check property tests in `progress.test.ts` and `leaderboard.test.ts`).
+- Unit and property tests: `npm test` (182 tests in 9 files, ~15 s; fast-check property tests in `progress.test.ts` and `leaderboard.test.ts`).
 - Dev server: `npm run dev` (port 5178 during development).
 - Browser checks (dev server running): `npm run test:browser` (Level 1 end to
   end), `npm run test:browser -- signin`, `... level` (LEVEL=2|3), `... death`,

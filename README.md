@@ -85,21 +85,30 @@ The tap unlocks sound for the whole visit, so nothing else needs a tap.
 **The title card** (about 10 s). THE CURSED HOUSE types itself one letter at a
 time in dripping blood, each letter struck by a real typewriter key on the
 audio clock, over a painted graveyard under a blood moon. A hand pushes up out
-of a grave to the sound of digging dirt, the painting's own witch flies on her
-broom, clouds drift, bats wheel, and lightning strikes with the thunder on the
-last letter. A loading bar fills with the witch's head riding its edge.
+of a grave to the sound of digging dirt, clouds drift, bats wheel, and
+lightning strikes with the thunder on the last letter. The painting's own witch
+leaves the moon on her broom and crosses the sky right to left, swooping down
+over the pale mist below the title; she turns only once she is out of sight,
+then crosses back left to right, low over the graveyard. She never flips round
+in view, and on wide screens (which crop the top of the painting) she stays
+inside the picture. A loading bar fills with the witch's head riding its edge.
 
 **The landing page** is an animated matte painting of the bungalow at night:
 storm clouds across the full moon, rain and ground fog, 19 animated bats (the
 bats painted into the art are removed), lightning driven by the thunder
-recording, real wolf howls, a stuttering upstairs window, and a tree lantern
-and two pumpkins that blink. Arjun, a 3D figure in a fedora and long coat with
+recording, real wolf howls, a stuttering upstairs window, a tree lantern that
+stutters now and then, and six jack-o'-lanterns whose flames flicker out of
+step (each flame is one light level, so the light never "waves"). A black cat
+on a post at the left blinks every 3 seconds: furred lids drop over its glowing
+eyes and the glow round them fades with them. Arjun, a 3D figure in a fedora and long coat with
 a lantern, stands where the painting's own figure stood.
 
 **ENTER THE BUNGALOW.** The camera pushes in while Arjun walks up the path with
 a real gait (knees, planted feet, arm swing, swinging lantern, moving coat). A
 ghostly drone plays, the door creaks open in step with the creak, and he steps
-inside. The doors slam behind him, a voice whispers *"Welcome back… I've
+inside. As he passes the pumpkin on the path below the steps, its flame flares
+and goes out, stays dark for about a second, then sputters, catches again and
+goes back to flickering. The doors slam behind him, a voice whispers *"Welcome back… I've
 waited"*, a witch laughs while the lights stutter, and the Stage 1 title bleeds
 onto the screen.
 
@@ -127,6 +136,25 @@ Every stage works the same way:
 - You have **one chance**. You can open the answer panel, step back and look
   again; once you press YES, there is no going back.
 - Every attempt is **different**: a random seed picks the hidden values.
+
+**Sound while you play.**
+
+- **Music** plays quietly under every stage of every level while its timer
+  runs. It fades out on a right answer and back in when the next stage starts.
+  The recording's loud hits are evened out by a compressor and softened, so it
+  sits well under the room's own sounds.
+- **It never covers a clue or the witch.** It dips to a quarter of its level
+  under every clue sound (a bell ring, a snuffed candle, a falling book, a
+  whisper) and under the low-time heartbeat. It goes silent before the witch's
+  laugh and stays off for the whole death.
+- **A music switch** (a note icon at the bottom left; struck through when off)
+  turns the music off and on, and nothing else: the clues, the witch and the
+  death sounds are untouched. The music is on by default as each stage starts;
+  turning it off lasts for the rest of the visit.
+- **One click, one key.** Every click on something that does something (a
+  portrait, the shelves, the clock, a paper, any button, an answer option)
+  strikes one typewriter key, pitched down and dull, with the room's stone
+  echo. A click on empty floor or on a greyed-out button makes no sound.
 
 **Level 1, the Grand Hall:**
 
@@ -233,7 +261,7 @@ enforce, tests to prove, a browser to see and hear.**
 | Agent hooks | 4 in `.kiro/hooks/` | Type-check on save, credit every new asset, guard scene and shader edits, build after each spec task |
 | Custom agent | `.kiro/agents/asset-credit-auditor.md` | Audits every asset's licence before a submission |
 | MCP | `tests/browser/playwright-mcp.json` | A Playwright MCP server, so the agent can drive the game through MCP tools |
-| Tests the agent wrote and runs | 167 Vitest tests (7 files), 13 browser checks, 1 live check | Prove fairness, saves, the leaderboard, timing, phones and sound |
+| Tests the agent wrote and runs | 182 Vitest tests (9 files), 17 browser checks, 1 live check | Prove fairness, saves, the leaderboard, timing, phones, lights and sound |
 
 ### Specs: deciding before building
 
@@ -342,7 +370,7 @@ every visual or audio change ended with the agent proving it in a real browser.
 
 ### Tests: proving it, not assuming it
 
-`npm test` runs **167 Vitest tests** in 7 files.
+`npm test` runs **182 Vitest tests** in 9 files.
 
 **Seed-sweep properties: the riddles are fair.**
 - `src/stage1/riddles.test.ts` (Level 1) and `src/riddles/rooms.test.ts`
@@ -384,7 +412,18 @@ every visual or audio change ended with the agent proving it in a real browser.
   - passwords are never stored;
   - a corrupt store is backed up;
   - the seed file never carries secrets;
-  - guest progress moves into a new account.
+  - a guest's progress is never saved: a new guest game starts at Level 1,
+    Stage 1, even after progress was made, and a guest save left by an older
+    build is ignored and cleared;
+  - what a guest won during the visit moves into the account they create.
+- `src/game/houseVoice.test.ts`: every line the house says is plain English;
+  every account error has its own line; each death names its cause with a
+  matching tip; the death count is remarked on only from the second death;
+  Grandfather's first-visit guide greets a new browser once.
+- `src/components/TitleSky.test.ts`: the title card witch starts where she was
+  painted; she never turns round in view (on a 16:9 and a narrow screen); she
+  goes right to left, then left to right; the right-to-left pass swoops down
+  below the title; she stays inside a wide screen that crops the painting's top.
 
 **Browser checks** (`tests/browser/`, Playwright with headless Chrome; `npm run
 test:browser -- all` with the dev server running). They drive the real UI, log
@@ -403,14 +442,26 @@ any frame over 300 ms and save screenshots.
   The other checks switch that rule off, which is how phones went silent
   without any check noticing. This check now proves one tap gives sound in the
   title card, then the landing, then the hall.
+- `lights`: where the landing's firelight acts. The scene is frozen, each light
+  (the tree lantern, each pumpkin, the upstairs window and its figure) is
+  switched on its own, and the frame is compared with the rest state.
+- `pumpkins`: over 12 s each big jack-o'-lantern's carved face, read back from
+  the canvas, must swing in brightness by at least 25 % and its flame must dip
+  below half at least once, so the flicker is checked in the picture.
+- `responsive`: on five laptop sizes, two phones and a tablet, the landing, the
+  sign-in popup, the hall and the answer panel must have no text under 12 px on
+  a laptop or 11 px on a phone, and no text cut off by the screen edge.
+- `housevoice`: Grandfather's first-visit guide (the candle, then ANSWER), gone
+  on the next visit, and the GAME OVER line, death-count remark and tip.
 - `npm run test:live`: checks the deployed API and site end to end, then
   removes its test players.
 - `npm run audit:credits`: checks the asset credits.
 
 ## Asset credits
 
-The MIT licence in `LICENSE` covers the source code. The assets below keep their
-own licences.
+The MIT licence in `LICENSE` covers the source code. The images, audio and fonts
+in `public/` are third-party or AI-generated assets; each keeps the licence listed
+below.
 
 | Asset | File(s) | Source | Licence |
 | --- | --- | --- | --- |
