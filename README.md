@@ -1,7 +1,13 @@
 # The Cursed House
 
+**A cinematic horror game that runs in your browser.**
+
 **Play it now: https://play.d2vl7mp975kfo5.amplifyapp.com**
 (desktop browser, or a phone held sideways; no install, no account needed)
+
+**Watch the demo (2:48): https://youtu.be/AAXL6RnoU4c**
+
+[![The Cursed House, demo video](https://img.youtube.com/vi/AAXL6RnoU4c/maxresdefault.jpg)](https://youtu.be/AAXL6RnoU4c)
 
 *Three cursed rooms. Fifteen riddles. One chance at each.*
 
@@ -18,8 +24,8 @@ Escape-room puzzles have the opposite problem: they are often unfair, and the
 answer depends on guessing what the designer meant.
 
 **Who it is for.**
-- **Horror fans** who want a short, polished scare they can start in a browser
-  tab in seconds, on a laptop or a phone.
+- **Horror fans** who want a polished, cinematic scare they can start in a
+  browser tab in seconds, on a laptop or a phone.
 - **Puzzle players** who want riddles that play fair: every answer follows from
   clues you can find and read in the room.
 - **Students and casual players.** Every question is written in plain English

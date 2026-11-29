@@ -1,7 +1,7 @@
 {
   "name": "The Cursed House",
   "short_name": "Cursed House",
-  "description": "A horror puzzle game in your browser. Nobody leaves before midnight.",
+  "description": "A cinematic horror game in your browser. Nobody leaves before midnight.",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",

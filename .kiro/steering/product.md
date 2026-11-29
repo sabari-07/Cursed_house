@@ -1,11 +1,11 @@
 # Product: The Cursed House (project GHOSTWRITER)
 
-A cinematic horror puzzle game that runs in the browser, no install. Arjun's
+A cinematic horror game that runs in the browser, no install. Arjun's
 grandfather vanished from a haunted bungalow thirty years ago; his treasure is
 still inside. Three rooms, five stages each: every stage is one fair,
 clue-based riddle wrapped in scripted horror, answered once.
 
-**Who it is for:** horror fans who want a ten-minute cinematic scare they can
+**Who it is for:** horror fans who want a cinematic scare they can
 play straight away in a browser tab, and puzzle players who want riddles that
 are fair: every answer follows from clues in the room, and the tests prove it.
 
