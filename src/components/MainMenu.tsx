@@ -105,10 +105,12 @@ export function MainMenu({ onExit }: Props) {
                       style={progress.treasures.includes(t) ? { backgroundImage: `url(${TREASURES[t].image})` } : undefined} />
                   ))}
                 </div>
+                {/* a guest is asked to sign in or sign up (sign-up keeps what the guest has won); a player can sign out */}
                 <div className="player-actions">
-                  {guest && <button type="button" className="is-main" onClick={() => openAccount('signup')}>SAVE MY PROGRESS</button>}
+                  {guest && <button type="button" className="is-main" onClick={() => openAccount('signin')}>SIGN IN</button>}
+                  {guest && <button type="button" className="is-main" onClick={() => openAccount('signup')}>SIGN UP</button>}
                   <button type="button" onClick={() => setPanel('leaderboard')}>LEADERBOARD</button>
-                  <button type="button" onClick={() => { signOut(); setAccount(null) }}>{guest ? 'LEAVE' : 'SIGN OUT'}</button>
+                  {!guest && <button type="button" onClick={() => { signOut(); setAccount(null) }}>SIGN OUT</button>}
                 </div>
               </>
             ) : (

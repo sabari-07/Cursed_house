@@ -1,6 +1,7 @@
 // Guest play through the real UI: PLAY AS GUEST, win Level 1 Stage 1, check
 // nothing is saved (a reload starts again at Level 1, Stage 1) and the guest
-// is not on the leaderboard, then SAVE MY PROGRESS turns it into an account.
+// is not on the leaderboard; back on the landing the guest is asked to SIGN IN or SIGN UP
+// (no LEAVE), and SIGN UP turns the guest game into an account.
 // (Carrying won treasures into the account is covered by accounts.test.ts.)
 const { launch, enter, answer, check, BASE, T } = require('./lib.cjs')
 ;(async () => {
@@ -39,8 +40,11 @@ const { launch, enter, answer, check, BASE, T } = require('./lib.cjs')
   check(!rows.some(x => /Guest/.test(x)), 'the guest is not on the leaderboard')
   await page.click('.lb-actions button:last-child')
 
-  // SAVE MY PROGRESS: sign up and keep the progress
-  await page.click('.player-actions button:has-text("SAVE MY PROGRESS")')
+  // back on the landing a guest is offered SIGN IN and SIGN UP, not LEAVE
+  const guestButtons = await page.$$eval('.player-actions button', b => b.map(x => x.textContent))
+  check(JSON.stringify(guestButtons) === JSON.stringify(['SIGN IN', 'SIGN UP', 'LEADERBOARD']), 'the guest card asks to sign in or sign up: ' + JSON.stringify(guestButtons))
+  // SIGN UP: an account that keeps the guest's progress
+  await page.click('.player-actions button:has-text("SIGN UP")')
   await page.waitForSelector('.acct')
   check(!(await page.$('.acct-guest')), 'no guest option while a guest signs up')
   await page.fill('.acct input[autocomplete="username"]', 'Wanderer')
